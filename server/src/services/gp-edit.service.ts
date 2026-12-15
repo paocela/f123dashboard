@@ -2,7 +2,7 @@ import pg from 'pg';
 import type { EligibleTrack, GPEditItem, CreateGpData, UpdateGpData, SprintDrawInfo } from '@f123dashboard/shared';
 
 /** Number of sprint races in every season. */
-export const SEASON_SPRINT_COUNT = 6;
+export const SEASON_SPRINT_COUNT = 8;
 
 export class GpEditService {
   constructor(private pool: pg.Pool) {}
