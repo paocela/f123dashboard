@@ -234,7 +234,7 @@ export class DashboardComponent implements OnInit {
   }
 
   /**
-   * Calculates gained points for drivers over the last 2 tracks
+   * Calculates gained points for drivers in the last GP
    */
   private calculateDriverGainedPoints(championshipTrend: CumulativePointsData[]): void {
     const users = this.championship_standings_users();
@@ -245,10 +245,10 @@ export class DashboardComponent implements OnInit {
         (track: CumulativePointsData) => track.driver_username === user.driver_username
       );
       
-      if (userTracks.length > 2) {
-        const lastPoints = userTracks[0].cumulative_points;
-        const thirdToLastPoints = userTracks[2].cumulative_points;
-        user.gainedPoints = lastPoints - thirdToLastPoints;
+      if (userTracks.length > 1) {
+        const lastPoints = Number(userTracks[0].cumulative_points);
+        const previousPoints = Number(userTracks[1].cumulative_points);
+        user.gainedPoints = lastPoints - previousPoints;
         hasGainedPoints = true;
       } else {
         user.gainedPoints = 0;

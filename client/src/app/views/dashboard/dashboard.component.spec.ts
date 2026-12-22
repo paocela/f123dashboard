@@ -322,9 +322,9 @@ describe('DashboardComponent', () => {
       component.ngOnInit();
 
       const drivers = component.championship_standings_users();
-      // GainedPoints calculated as: last race (Track 4) - 3rd to last race (Track 2)
-      expect(drivers[0].gainedPoints).toBe(30); // 75 - 45
-      expect(drivers[1].gainedPoints).toBe(25); // 60 - 35
+      // GainedPoints calculated as: last race (Track 4) - previous race (Track 3)
+      expect(drivers[0].gainedPoints).toBe(15); // 75 - 60
+      expect(drivers[1].gainedPoints).toBe(12); // 60 - 48
     });
 
     it('should calculate next tracks correctly', () => {
@@ -350,8 +350,8 @@ describe('DashboardComponent', () => {
       component.ngOnInit();
 
       const drivers = component.championship_standings_users();
-      expect(drivers[0].gainedPoints).toBe(30); // 75 - 45
-      expect(drivers[1].gainedPoints).toBe(25); // 60 - 35
+      expect(drivers[0].gainedPoints).toBe(15); // 75 - 60
+      expect(drivers[1].gainedPoints).toBe(12); // 60 - 48
       expect(component.showGainedPointsColumn()).toBe(true);
     });
 
